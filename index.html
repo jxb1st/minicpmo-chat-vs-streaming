@@ -196,16 +196,54 @@ The best option is:</pre></details>
 
   <section class="exp-section">
     <h2 id="examples">Examples</h2>
-    <ul class="cases">
-      <li class="case success"><div class="case-title">120 frames: the same tokens in, the same answer out</div>
-        <p>OVO-Bench question 1351, asked at 7:51. “What word is printed on the front of the hoodie worn by the person?” Correct answer: D. Both modes read seconds 351 to 470, 8,125 tokens.</p>
-        <div class="output">chat: D
-streaming: D</div></li>
-      <li class="case failure"><div class="case-title">120 frames: the same tokens in, two different letters</div>
-        <p>OVO-Bench question 916. “How many athletes are visible in the race scene?” Both modes are fed the same 8,148 tokens. The correct answer is C.</p>
-        <div class="output">chat: C
-streaming: D</div></li>
-    </ul>
+    <div class="compare">
+      <div class="compare-head">OVO-Bench, text reading: both modes right</div>
+      <div class="compare-input"><span class="label">The 120 seconds before the question (5:50 to 7:50 of the video); the question is asked at 7:51</span>
+        <video controls preload="metadata" poster="assets/clips/ovo-1351.jpg" src="assets/clips/ovo-1351.mp4"></video></div>
+      <p>What word is printed on the front of the hoodie worn by the person?<br>A. VOGUE<br>B. SUPREME<br>C. GAP<br>D. NOAH</p>
+      <div class="compare-grid">
+        <div class="compare-cell"><span class="label">Chat <span class="verdict ok">right</span></span><p>D</p></div>
+        <div class="compare-cell"><span class="label">Streaming <span class="verdict ok">right</span></span><p>D</p></div>
+        <div class="compare-cell reference"><span class="label">Correct answer</span><p>D. NOAH</p></div>
+      </div>
+      <p class="compare-obs">The model gets one frame per second of the clip: 120 frames, 8,125 tokens, the same in both modes.</p>
+    </div>
+    <div class="compare">
+      <div class="compare-head">OVO-Bench, object recognition: the same tokens in, two different letters</div>
+      <div class="compare-input"><span class="label">The 120 seconds before the question (0:38 to 2:38 of the video); the question is asked at 2:38</span>
+        <video controls preload="metadata" poster="assets/clips/ovo-916.jpg" src="assets/clips/ovo-916.mp4"></video></div>
+      <p>How many athletes are visible in the race scene?<br>A. There are four athletes visible in the race scene.<br>B. There are three athletes visible in the race scene.<br>C. There are five athletes visible in the race scene.<br>D. There are seven athletes visible in the race scene.</p>
+      <div class="compare-grid">
+        <div class="compare-cell"><span class="label">Chat <span class="verdict ok">right</span></span><p>C</p></div>
+        <div class="compare-cell"><span class="label">Streaming <span class="verdict bad">wrong</span></span><p>D</p></div>
+        <div class="compare-cell reference"><span class="label">Correct answer</span><p>C. There are five athletes visible in the race scene.</p></div>
+      </div>
+      <p class="compare-obs">The model gets one frame per second of the clip: 120 frames, 8,148 tokens, the same in both modes.</p>
+    </div>
+    <div class="compare">
+      <div class="compare-head">StreamingBench, attribute recognition: both modes right</div>
+      <div class="compare-input"><span class="label">The 120 seconds before the question (0:55 to 2:55 of the video); the question is asked at 2:55</span>
+        <video controls preload="metadata" poster="assets/clips/sb-1875-0.jpg" src="assets/clips/sb-1875-0.mp4"></video></div>
+      <p>What color is the tram ceiling?<br>A. Blue.<br>B. White.<br>C. Grey.<br>D. Black.</p>
+      <div class="compare-grid">
+        <div class="compare-cell"><span class="label">Chat <span class="verdict ok">right</span></span><p>B</p></div>
+        <div class="compare-cell"><span class="label">Streaming <span class="verdict ok">right</span></span><p>B</p></div>
+        <div class="compare-cell reference"><span class="label">Correct answer</span><p>B. White.</p></div>
+      </div>
+      <p class="compare-obs">The model gets one frame per second of the clip: 120 frames, 8,160 tokens, the same in both modes.</p>
+    </div>
+    <div class="compare">
+      <div class="compare-head">StreamingBench, action recognition: both modes wrong</div>
+      <div class="compare-input"><span class="label">The 86 seconds before the question (the video from its start); the question is asked at 1:26</span>
+        <video controls preload="metadata" poster="assets/clips/sb-1591-0.jpg" src="assets/clips/sb-1591-0.mp4"></video></div>
+      <p>What are the hands holding right now?<br>A. The pink sheet of paper.<br>B. The clear plastic sheet.<br>C. The decorative beads.<br>D. The pen and keychain.</p>
+      <div class="compare-grid">
+        <div class="compare-cell"><span class="label">Chat <span class="verdict bad">wrong</span></span><p>B</p></div>
+        <div class="compare-cell"><span class="label">Streaming <span class="verdict bad">wrong</span></span><p>B</p></div>
+        <div class="compare-cell reference"><span class="label">Correct answer</span><p>D. The pen and keychain.</p></div>
+      </div>
+      <p class="compare-obs">The model gets one frame per second of the clip: 86 frames, 5,896 tokens, the same in both modes.</p>
+    </div>
   </section>
 
   <footer class="page-footer">

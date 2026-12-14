@@ -238,11 +238,11 @@ The best option is:</pre></details>
     <ul>
       <li>The same input gives the same result. With the last 120 seconds the two modes feed the model the same tokens on every question and score within 0.2 points. On 1.7% and 0.7% of the questions the replies still differ; these flips go both ways (19 questions against 16, and 4 against 9).</li>
       <li>More history makes this model worse, in both modes. OVO-Bench questions given 181 to 240 frames score 45 (chat) and 33 (streaming), against 62 with only their last 120 frames. Past 360 frames fewer than 1 answer in 10 is right.</li>
-      <li>The model's defaults avoid this length: chat cuts the input at 8,192 tokens and the streaming session drops its oldest content past 8,000, both about 120 frames. Both were switched off here.</li>
+      <li>The model's defaults stop at about 120 frames (8,192 tokens in chat, 8,000 in a streaming session); both were switched off here.</li>
       <li>On long inputs streaming is 3 to 4 points below chat, mostly because the streaming generator never emits a colon: there the model often writes “Answer: B” instead of “B”. Where the chat reply has no such character the two modes are about 1 point apart.</li>
-      <li>Streaming takes 5.2 seconds per question against 2.0 at 120 frames: every frame is its own pass through the model.</li>
+      <li>From an empty session, 120 frames and a question take 5.2 seconds in streaming mode against 2.0 in chat: 121 small passes cost more than one large one. A live stream feeds the frames as they arrive (44 ms each), so only the question is left when it comes; that step was not timed.</li>
     </ul>
-    <p>Limits: one model, no audio, a new session for every question, and no timing of a live stream.</p>
+    <p>Limits: one model, no audio, a new session for every question.</p>
   </section>
 
   <section class="exp-section">
